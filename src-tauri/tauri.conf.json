@@ -1,7 +1,7 @@
 {
   "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
   "productName": "Pipes",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "identifier": "pink.pipes.desktop",
   "build": {
     "frontendDist": "../dist",
@@ -26,7 +26,7 @@
       }
     ],
     "security": {
-      "csp": "default-src 'self' https: http:; connect-src 'self' tauri: http://127.0.0.1:11434 http://localhost:11434 http://localhost:8080 http://localhost:3000 http://localhost:3001 ws://localhost:3000 ws://localhost:3001 https://*.pipes.pink https://pipes.pink https://*.marigoldinsights.org https://marigoldinsights.org https://*.clerk.accounts.dev https://api.clerk.com; img-src 'self' tauri: asset: data: https: http: blob:; font-src 'self' tauri: data: https:; style-src 'self' 'unsafe-inline' https:; script-src 'self' 'unsafe-inline' 'unsafe-eval' https:;"
+      "csp": "default-src 'self' https: http:; connect-src 'self' tauri: http://127.0.0.1:11434 http://localhost:11434 http://127.0.0.1:1234 http://localhost:1234 http://127.0.0.1:8081 http://127.0.0.1:8082 http://127.0.0.1:8083 http://localhost:8080 http://localhost:3000 http://localhost:3001 ws://localhost:3000 ws://localhost:3001 https://*.pipes.pink https://pipes.pink https://*.marigoldinsights.org https://marigoldinsights.org https://*.clerk.accounts.dev https://api.clerk.com https://huggingface.co; img-src 'self' tauri: asset: data: https: http: blob:; font-src 'self' tauri: data: https:; style-src 'self' 'unsafe-inline' https:; script-src 'self' 'unsafe-inline' 'unsafe-eval' https:;"
     }
   },
   "bundle": {

@@ -1,4 +1,7 @@
+mod downloads;
+mod hardware;
 mod marigold;
+mod runtimes;
 mod workflows;
 
 use tauri::Manager;
@@ -37,7 +40,18 @@ pub fn run() {
       marigold::marigold_native_capabilities,
       marigold::marigold_list_local_datasets,
       marigold::marigold_stream_profile_dataset,
-      marigold::marigold_shard_massive_archive
+      marigold::marigold_shard_massive_archive,
+      hardware::get_machine_profile,
+      hardware::probe_download_speed_mbps,
+      downloads::list_downloads_and_modules,
+      downloads::enqueue_module_install,
+      downloads::pause_download,
+      downloads::cancel_download,
+      downloads::uninstall_module,
+      runtimes::get_runtime_statuses,
+      runtimes::start_local_runtime,
+      runtimes::stop_local_runtime,
+      runtimes::generate_local_image
     ])
     .setup(|app| {
       if cfg!(debug_assertions) {
