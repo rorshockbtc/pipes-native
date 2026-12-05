@@ -368,7 +368,7 @@ pub async fn get_machine_profile() -> Result<MachineProfile, String> {
         .unwrap_or_else(|| "Unknown CPU".to_string());
 
     let cpu_cores_logical = sys.cpus().len().max(1);
-    let cpu_cores_physical = System::physical_core_count().unwrap_or(cpu_cores_logical).max(1);
+    let cpu_cores_physical = sys.physical_core_count().unwrap_or(cpu_cores_logical).max(1);
 
     // Cap background AI threads conservatively (~60% of physical cores, at least 2) so the user's machine stays responsive.
     let recommended_threads = ((cpu_cores_physical as f64 * 0.6).floor() as usize).max(2).min(12);

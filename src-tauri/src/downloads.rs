@@ -229,7 +229,11 @@ async fn verify_sha256_file(path: &Path, expected_hex: &str) -> Result<bool, Str
             }
             hasher.update(&buf[..n]);
         }
-        let digest = format!("{:x}", hasher.finalize());
+        let digest: String = hasher
+            .finalize()
+            .iter()
+            .map(|b| format!("{:02x}", b))
+            .collect();
         Ok(digest == expected)
     })
     .await
@@ -712,7 +716,11 @@ mod tests {
         // sha256("pipes-local-test")
         let mut hasher = Sha256::new();
         hasher.update(b"pipes-local-test");
-        let expected = format!("{:x}", hasher.finalize());
+        let expected: String = hasher
+            .finalize()
+            .iter()
+            .map(|b| format!("{:02x}", b))
+            .collect();
 
         assert!(verify_sha256_file(&tmp, &expected).await.unwrap());
         assert!(!verify_sha256_file(&tmp, "0000000000000000").await.unwrap());
