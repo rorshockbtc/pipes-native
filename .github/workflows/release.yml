@@ -54,15 +54,17 @@ jobs:
           releaseBody: |
             ## Pipes Desktop ${{ github.ref_name }}
 
-            **Three Sovereign Workstations in One `<15MB` Native Binary:**
-            - **Curator Mode** (`/curate`): Personal reading desk, Merkle-verified knowledge base, and local Ollama synthesis.
-            - **Marigold Data & Civic Studio** (`/desktop/marigold`): Native Rust `O(1)` out-of-core `.zip`, `.tsv`, `.txt`, and `.csv` streaming profiler & 250k-row Merkle sharder (`~/Documents/Marigold_Local`) bypassing browser WebAssembly's 4 GB limit.
-            - **Bang Studio** (`/desktop/bang`): Local AI IDE, zero-cloud code harness, and workspace terminal.
+            **Sovereign Desktop Workstations + Modular Local AI in One `<15MB` Native Binary:**
+            - **Accént 3.1 Desktop Refresh (macOS & Windows):** Warm sandstone & dark-mode parity, native accessible Preferences, and a live Background Setup progress bar so you can keep writing while models download.
+            - **Hardware Profiler & Goal-Based Onboarding:** Automatically detects Apple Silicon Metal / Windows CUDA & DirectML GPUs, RAM, and free disk space to pair fast, lightweight open-source models to your exact machine.
+            - **Local AI & Mods Explorer** (`/desktop/modules`): Curated open-weight recipes, live Hugging Face Hub search with automatic RAM/VRAM fit checks, resumable SHA-256 background downloads, and forkable JSON blueprints.
+            - **Local Creative Studio** (`/desktop/studio`): Offline image generation (`stable-diffusion.cpp`) and voice/audio workflows with conservative thread caps.
+            - **Reading Desk** (`/curate`), **Marigold Civic Studio** (`/desktop/marigold`), and **Bang IDE** (`/desktop/bang`).
 
             ### Downloads
-            - **macOS (Apple Silicon M1–M4)**: `Pipes_0.1.1_aarch64.dmg`
-            - **macOS (Intel)**: `Pipes_0.1.1_x64.dmg`
-            - **Windows (x64)**: `Pipes_0.1.1_x64-setup.exe` or `.msi`
+            - **macOS (Apple Silicon M1–M4)**: `Pipes_0.2.0_aarch64.dmg`
+            - **macOS (Intel)**: `Pipes_0.2.0_x64.dmg`
+            - **Windows (x64)**: `Pipes_0.2.0_x64-setup.exe` or `.msi`
 
             > Unsigned preview build. On macOS open **System Settings > Privacy & Security** and choose **Open Anyway** (or right-click `Pipes.app` -> **Open**) the first time. On Windows choose **More info > Run anyway** if SmartScreen appears.
           releaseDraft: false
