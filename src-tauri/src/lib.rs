@@ -1,3 +1,4 @@
+mod bang_bridge;
 mod downloads;
 mod hardware;
 mod marigold;
@@ -51,7 +52,12 @@ pub fn run() {
       runtimes::get_runtime_statuses,
       runtimes::start_local_runtime,
       runtimes::stop_local_runtime,
-      runtimes::generate_local_image
+      runtimes::generate_local_image,
+      bang_bridge::authorize_local_folder,
+      bang_bridge::read_local_document,
+      bang_bridge::open_in_external_editor,
+      bang_bridge::git_workspace_status,
+      bang_bridge::git_workspace_diff
     ])
     .setup(|app| {
       if cfg!(debug_assertions) {
