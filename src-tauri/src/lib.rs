@@ -3,6 +3,7 @@ mod downloads;
 mod hardware;
 mod marigold;
 mod runtimes;
+mod updater;
 mod workflows;
 
 use tauri::Manager;
@@ -10,6 +11,8 @@ use tauri::Manager;
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
   tauri::Builder::default()
+    .plugin(tauri_plugin_updater::Builder::new().build())
+    .plugin(tauri_plugin_process::init())
     .invoke_handler(tauri::generate_handler![
       workflows::watch_local_folder,
       workflows::stop_watching,
@@ -58,7 +61,9 @@ pub fn run() {
       bang_bridge::open_in_external_editor,
       bang_bridge::git_workspace_status,
       bang_bridge::git_workspace_diff,
-      bang_bridge::get_native_info
+      bang_bridge::get_native_info,
+      updater::check_app_update,
+      updater::install_app_update
     ])
     .setup(|app| {
       if cfg!(debug_assertions) {

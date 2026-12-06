@@ -41,30 +41,18 @@ jobs:
       - uses: tauri-apps/tauri-action@v0
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          # Optional: set these repository secrets to sign and notarize macOS builds.
-          # APPLE_CERTIFICATE: ${{ secrets.APPLE_CERTIFICATE }}
-          # APPLE_CERTIFICATE_PASSWORD: ${{ secrets.APPLE_CERTIFICATE_PASSWORD }}
-          # APPLE_SIGNING_IDENTITY: ${{ secrets.APPLE_SIGNING_IDENTITY }}
-          # APPLE_ID: ${{ secrets.APPLE_ID }}
-          # APPLE_PASSWORD: ${{ secrets.APPLE_PASSWORD }}
-          # APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ""
         with:
           tagName: ${{ github.ref_name }}
           releaseName: 'Pipes Desktop ${{ github.ref_name }}'
           releaseBody: |
             ## Pipes Desktop ${{ github.ref_name }}
 
-            **Sovereign Desktop Workstations + Modular Local AI in One `<15MB` Native Binary:**
-            - **Accént 3.1 Desktop Refresh (macOS & Windows):** Warm sandstone & dark-mode parity, native accessible Preferences, and a live Background Setup progress bar so you can keep writing while models download.
-            - **Hardware Profiler & Goal-Based Onboarding:** Automatically detects Apple Silicon Metal / Windows CUDA & DirectML GPUs, RAM, and free disk space to pair fast, lightweight open-source models to your exact machine.
-            - **Local AI & Mods Explorer** (`/desktop/modules`): Curated open-weight recipes, live Hugging Face Hub search with automatic RAM/VRAM fit checks, resumable SHA-256 background downloads, and forkable JSON blueprints.
-            - **Local Creative Studio** (`/desktop/studio`): Offline image generation (`stable-diffusion.cpp`) and voice/audio workflows with conservative thread caps.
-            - **Reading Desk** (`/curate`), **Marigold Civic Studio** (`/desktop/marigold`), and **Bang IDE** (`/desktop/bang`).
-
-            ### Downloads
-            - **macOS (Apple Silicon M1–M4)**: `Pipes_0.2.0_aarch64.dmg`
-            - **macOS (Intel)**: `Pipes_0.2.0_x64.dmg`
-            - **Windows (x64)**: `Pipes_0.2.0_x64-setup.exe` or `.msi`
+            **Sovereign Desktop Workstations + Modular Local AI + Built-In Auto-Updates:**
+            - **In-App Updates:** Future desktop updates now notify you right inside Pipes with one-click **Install & Restart** — no manual re-downloads needed.
+            - **BANG! IDE Dual-Track:** Creator Mode + Engineer Mode (CodeMirror 6, real `Cmd+K` diffs, native Terminal & Git, Antigravity / Cursor / Codex `.mcp.json` bridge).
+            - **Local AI & Mods Explorer** (`/desktop/modules`) & **Local Creative Studio** (`/desktop/studio`): Hardware-matched models, resumable SHA-256 downloads, and executable runtime permissions.
 
             > Unsigned preview build. On macOS open **System Settings > Privacy & Security** and choose **Open Anyway** (or right-click `Pipes.app` -> **Open**) the first time. On Windows choose **More info > Run anyway** if SmartScreen appears.
           releaseDraft: false
