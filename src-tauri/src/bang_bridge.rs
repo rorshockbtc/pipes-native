@@ -153,9 +153,55 @@ pub fn open_in_external_editor(editor: String, path: String) -> Result<String, S
     ))
 }
 
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct NativeInfo {
+    pub version: String,
+    pub os: String,
+    pub arch: String,
+    pub commands: Vec<String>,
+}
+
+/// Version & capability handshake so the web-loaded UI knows which native commands
+/// exist in the user's installed binary and can prompt an update cleanly instead of failing silently.
 #[tauri::command]
-pub fn git_workspace_status(slug: String) -> Result<GitWorkspaceStatus, String> {
-    let dir = project_dir_for_slug(&slug)?;
+pub fn get_native_info() -> NativeInfo {
+    NativeInfo {
+        version: env!("CARGO_PKG_VERSION").to_string(),
+        os: std::env::consts::OS.to_string(),
+        arch: std::env::consts::ARCH.to_string(),
+        commands: vec![
+            "get_machine_profile".into(),
+            "probe_download_speed_mbps".into(),
+            "enqueue_module_install".into(),
+            "list_downloads_and_modules".into(),
+            "get_runtime_statuses".into(),
+            "start_local_runtime".into(),
+            "stop_local_runtime".into(),
+            "generate_local_image".into(),
+            "authorize_local_folder".into(),
+            "read_local_document".into(),
+            "open_in_external_editor".into(),
+            "git_workspace_status".into(),
+            "git_workspace_diff".into(),
+            "terminal_run".into(),
+        ],
+    }
+}
+
+fn resolve_git_dir(slug: &str, cwd: Option<String>) -> Result<PathBuf, String> {
+    if let Some(raw) = cwd {
+        if !raw.trim().is_empty() {
+            let safe = authorize_local_folder(raw)?;
+            return Ok(PathBuf::from(safe));
+        }
+    }
+    project_dir_for_slug(slug)
+}
+
+#[tauri::command]
+pub fn git_workspace_status(slug: String, cwd: Option<String>) -> Result<GitWorkspaceStatus, String> {
+    let dir = resolve_git_dir(&slug, cwd)?;
     if !dir.exists() {
         return Ok(GitWorkspaceStatus {
             is_git_repo: false,
@@ -206,8 +252,8 @@ pub fn git_workspace_status(slug: String) -> Result<GitWorkspaceStatus, String> 
 }
 
 #[tauri::command]
-pub fn git_workspace_diff(slug: String) -> Result<String, String> {
-    let dir = project_dir_for_slug(&slug)?;
+pub fn git_workspace_diff(slug: String, cwd: Option<String>) -> Result<String, String> {
+    let dir = resolve_git_dir(&slug, cwd)?;
     if !dir.exists() {
         return Ok(String::new());
     }

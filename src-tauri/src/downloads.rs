@@ -594,6 +594,16 @@ async fn run_module_download(
             return;
         }
 
+        #[cfg(unix)]
+        if file_spec.subdir.starts_with("runtimes") {
+            use std::os::unix::fs::PermissionsExt;
+            if let Ok(meta) = std::fs::metadata(&final_path) {
+                let mut perms = meta.permissions();
+                perms.set_mode(0o755);
+                let _ = std::fs::set_permissions(&final_path, perms);
+            }
+        }
+
         completed_bytes += file_downloaded;
         installed_paths.push(final_path.to_string_lossy().to_string());
     }

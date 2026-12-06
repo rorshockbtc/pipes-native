@@ -57,7 +57,8 @@ pub fn run() {
       bang_bridge::read_local_document,
       bang_bridge::open_in_external_editor,
       bang_bridge::git_workspace_status,
-      bang_bridge::git_workspace_diff
+      bang_bridge::git_workspace_diff,
+      bang_bridge::get_native_info
     ])
     .setup(|app| {
       if cfg!(debug_assertions) {
